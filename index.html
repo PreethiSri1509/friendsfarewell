@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A Message For You 💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #fdf6ec;
+      --gold: #c9973a;
+      --gold-light: #e8c47a;
+      --ink: #2c1f0e;
+      --ink-muted: #7a6245;
+      --shadow: rgba(44,31,14,0.15);
+      --blush: #f0dcc8;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(201,151,58,0.12), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(240,220,200,0.5), transparent 40%);
+      pointer-events: none;
+    }
+
+    .petal {
+      position: fixed;
+      width: 8px;
+      height: 10px;
+      border-radius: 50% 0 50% 0;
+      animation: fall linear infinite;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes fall {
+      0%   { transform: translateY(-20px) rotate(0deg);   opacity: .7; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0;  }
+    }
+
+    .card {
+      width: 420px;
+      max-width: 100%;
+      background: #fff;
+      border-radius: 22px;
+      padding: 55px 45px;
+      box-shadow:
+        0 4px 10px var(--shadow),
+        0 25px 60px rgba(44,31,14,0.10);
+      position: relative;
+      z-index: 1;
+      animation: rise .8s ease;
+    }
+
+    @keyframes rise {
+      from { transform: translateY(30px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 10%; right: 10%;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+      border-radius: 0 0 3px 3px;
+    }
+
+    .icon {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+      animation: pulse 3s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.12); }
+    }
+
+    h1 {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      color: var(--ink);
+      margin-bottom: 8px;
+      font-size: 2rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--ink-muted);
+      margin-bottom: 35px;
+      font-size: .9rem;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ink-muted);
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1.5px solid #e8dfd4;
+      background: var(--cream);
+      font-size: .95rem;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      transition: .2s;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,151,58,.12);
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--gold), #b8832a);
+      color: #fff;
+      font-size: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 5px 18px rgba(201,151,58,.35);
+      transition: .2s;
+    }
+
+    .btn:hover  { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .error {
+      margin-top: 14px;
+      background: #fff2f2;
+      border: 1px solid #f5c6c6;
+      color: #c0392b;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+      display: none;
+      font-size: .85rem;
+    }
+
+    .error.show { display: block; }
+
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      color: #c8bdb0;
+      font-style: italic;
+      font-size: .75rem;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 40px 24px; }
+      h1    { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="icon">💌</div>
+  <h1>A Message Awaits</h1>
+  <p class="subtitle">Enter your credentials to open your farewell letter</p>
+
+  <div class="field">
+    <label>Username</label>
+    <input type="text" id="username" placeholder="your username" autocomplete="username">
+  </div>
+
+  <div class="field">
+    <label>Password</label>
+    <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+  </div>
+
+  <button class="btn" onclick="login()">Open My Letter →</button>
+
+  <div class="error" id="err">❌ Invalid username or password</div>
+
+  <div class="footer">With love, Preethi ✨</div>
+</div>
+
+<script>
+const users = {
+
+  "sharmila": {
+    password: "chiththappa",
+    name: "Sharmila",
+    message: "From school days to college memories… nee en life la oru romba special person da 🤍✨ Time evlo fast ah poiduchu nu yosicha kooda namma friendship oda memories dhaan first mind ku varudhu 🥹📚 Room la sirichadhu 😂, silly fights 😤, random talks 🌙, stress times 😭, happy moments 💖, secrets 🤫, crying sessions 🫂… everything feels so precious now 💫 Namma rendu perum neraya sanda potrukom 😅 Sometimes words hurt pannirupen, sometimes actions kooda unakku kastama irundhirukum 💔 Aana one thing nee purinjikanum… adhu oru naalum un mela irundha hate nala illa 🙁 Un mela care adhigam irundhadhunaala dhaan sometimes overreact pannirupen 🥺 If I ever hurt you knowingly or unknowingly, truly sorry da 🙏🏻🤍 Nee deserve panradhu happiness dhaan, pain illa 🌸 Thank you for staying in my life through every phase 🫶🏻 Nee oru romba kind-hearted soul 🌼 Yaarukavadhu help venumna nee first stand pannuva 🥹🤝 Un helping nature, patience, caring attitude… honestly I learned many good things from you 💯✨ Sometimes un mindset paathu \"intha maari nallavanga innum irukaanga\" nu feel panniruken 🤍 Un family pathi sollanum na… un amma 👩🏻, appa 👨🏻, thambi 👦🏻 ellarum romba close ah feel aagirukaanga enakku 🏡💖 They raised such a beautiful human being 🌷 Un veetla irundha warmth and affection naan marakkave mudiyadhu 🫂✨ Life enga kondu ponaalum 🌍, distance vandhaalum 📍, daily talks koranjalum 📱… one thing will never change  naan eppovume unakku iruppen 🤝🤍 Happy times la sirikka 😄, hard times la support panna 🫂, nee break aana time la hold panna 🥺… I'll always be there for you 💯 Because some bonds are beyond time and distance ♾️✨Un future pathi yosikumbodhu enakku romba santhosham varudhu 💕 Nee un loved one oda romba happy ah peaceful ah life live pannanum nu heart full ah wish panren 💍🌸 Nee deserve panradhu pure love ❤️, respect 🌷, peace ☮️ and success 🌟 Daily life la evlo kashtam vandhaalum please un smile ah lose pannadha 😊✨And one important thing… life la yaar irundhaalum sari, yaar illanaalum sari… unakkunu oru identity create panniko 💪🏻🌸 Unakkunu oru source of income kandipa vachiko 💸✨ Independent ah iru da 👑 Financially strong ah irundha confidence vera level ah irukum 💯🔥 Yaar mela yum fully depend aagadha 🙅🏻‍♀️ Nee strong girl 💖 talented girl 🌟… unnaala kandipa achieve panna mudiyum 🚀 I want to see you successful 🏆, confident ✨ and proud of yourself 🤍 Thank you for every beautiful memory 📸, every laugh 😂, every care 🤍, every scolding 😤, every support 🫂 and every moment we shared together 💫 Namma friendship enakku eppovume special dhaan 🌸 Years pass aagalam ⏳, people change aagalam 🍃, situations maaralam 🌧️… aana un place en heart la eppovume same ah dhaan irukum ❤️ Take care of yourself da 🌷 Eat properly 🍲, smile more 😊, overthink kammi pannu 🫠, and always remember — no matter what happens, you are never alone 🫂🤍 Naan eppovume un pakkam dhaan iruppen 💯✨Love you endlessly 💖 and wishing only happiness 🌸, peace ☮️, success 🌟 and beautiful moments 🌈 for you always 🤍✨"
+  },
+
+  "vishali": {
+    password: "vishaluuu",
+    name: "Vishali",
+    message: "Hostel ku vandhadhukku apram en life la enakku kedacha biggest blessing na adhu nee dhaan 🥹🏡 Honestly, lifelong friendship nu yaaravadhu ketta, without thinking twice naan un peyar dhaan solluven 💖 From random hostel talks 🌙, midnight laughs 😂, emotional breakdowns 😭, silly fights 😤, teasing 🤭, caring moments 🫂… every single memory with you became one of the best parts of my life 🌸✨ Sometimes namma sanda potrukom 😅 Sometimes naan kovathula pesirupen, hurt pannirupen 💔 If I ever made you feel bad knowingly or unknowingly, truly sorry da 🥺🙏🏻 Adhu un mela irundha hate nala illa… un mela irundha care adhigam dhaan sometimes overreaction ah vandhurukum 🤍 Nee enakku evlo important nu solla words podhadhu 💫 Thank you for being there in every phase 🫂 Hostel life ah this much beautiful ah maathinadhu nee dhaan 🌷 Nee oru romba pure-hearted soul 💖 Yaarukavadhu help venumna first ah nikkura aal nee 🤝 Your kindness 🌸, patience 🤍, caring nature 🫶🏻… honestly naan unna paathu neraya vishayam kathukitten. Sometimes life la eppadi calm ah handle pannanum nu kooda un kitte irundhu dhaan kathukitten 🥹✨ And one thing I can never forget 😭🤍 Daily enakku thala seevi vidradhu 🪮💖 Adhu chinna vishayam maari theriyalam… but for me adhu romba precious 🥺🫂 Andha care, affection, comfort… adhu ellam enakku home maari feel kuduthuchu 🏡✨ Hostel la family oda iruka mudiyala naalum, nee irundhadhu nala naan thaniya feel pannave illa 🤍 Un family pathi sollanum na 🏡💖 un amma 👩🏻, appa 👨🏻, akka 👩🏻 ellarum romba pidikkum enakku 🫶🏻 They raised such a kind and beautiful person 🌸 Un veetla irundha affection and warmth enakku eppovume special ah dhaan irukum ✨ Life enga kondu ponaalum 🌍 Distance vandhaalum 📍 Daily talks koranjalum 📱 One thing will never change — naan eppovume unakku iruppen 🤝🤍 Happy ah irundha first celebrate panna 🥳, sad ah irundha comfort panna 🫂, nee tired ah irundha motivate panna 🌷… I'll always stand beside you 💯✨ Because some people are not just friends… they become family ❤️ Un future pathi yosicha enakku romba santhosham varudhu 🌸 I genuinely want to see you happy 😊 peaceful ☮️ and surrounded by people who truly love and value you 💖 Nee life la romba periya heights reach pannanum 🚀 Every single success unakku kandipa varanum nu daily pray panren 🤲🏻✨ Nee deserve panradhu happiness mattum dhaan 🌷 And one important advice from my heart 🥺🤍 Life la yaar irundhaalum sari, yaar illanaalum sari… unakkunu oru identity create panniko 👑✨ Unakkunu oru source of income kandipa vachiko 💸 Financially independent ah iru da 💪🏻🔥 Yaar mela yum fully depend aagadha 🙅🏻‍♀️ Nee strong girl 🌸 talented girl ✨ intelligent girl 💯 Unnaala kandipa life la neraya achieve panna mudiyum 🚀 I want to see you confident, successful and proud of yourself always 🤍 Thank you for every single memory 📸✨ Every laugh 😂 every late night talk 🌙 every care 🤍 every support 🫂 every advice 🌸 and every little thing you did for me 💖 Namma friendship enakku eppovume one of the most precious things in my life dhaan 💫 Years pass aagalam ⏳ Situations maaralam 🌧️ People change aagalam 🍃 But un place en heart la eppovume same ah dhaan irukum ❤️ Nee enakku just friend illa… one of my comfort persons 🫂✨Take care of yourself da 🌷 Proper ah sapdu 🍲, overthink kammi pannu 🥺, smile more 😊 and always remember  no matter what happens in life, nee thaniya illa 🤍 Naan eppovume un pakkam dhaan iruppen 💯✨ Love you endlessly Vishali 💖🌸 Forever grateful for every beautiful memory we created together 🫂✨"
+  },
+
+  "sowmiyasri": {
+    password: "sowmiii",
+    name: "Sowmiyasri",
+    message: "Honestly hostel ku vandhadhukku apram enakku lifelong ah kedacha friendship na adhu nee dhaan 🥹🏡 Nee en life la vandhadhu enakku romba special 💖 Eppovume unakku en heart la oru very very special place irukum ❤️✨ Some people just become important slowly… aana nee enakku comfort, happiness and peace ah maari poita 🌸🫂 Namma share pannina memories ellam enakku romba precious 📸✨ Random talks 🌙, laughter 😂, emotional moments 😭, fun times 🤭, support pannina nerangal 🤍… everything became unforgettable because of you 💫 Nee irundha nala hostel life romba meaningful ah feel aachu 🥹 Nee romba hardwork podra ponnu 💪🏻📚 Honestly adha paathu enakku neraya motivation vandhurukum ✨ Sometimes tired ah irundhalum, stressed ah irundhalum nee continue pannuvinga… and that itself is something very admirable 🌸 Kandippa un hardwork ku ellam oru naal romba periya palan kidaikum 🌟🚀 I truly believe one day nee romba successful ah irupa 🏆✨ Andha success ah naan kandippa paakanum 🤍 Daily un success ku naan pray panren 🤲🏻💖 Because nee deserve panradhu happiness, peace and all beautiful things in life 🌷 One thing I want you to always remember 🥺🤍  no matter where life takes us 🌍, evlo distance vandhalum 📍, evlo busy aanaalum ⏳… naan eppovume unakku iruppen 🫂✨ Happy times la celebrate panna 🥳, hard times la support panna 🤝, nee weak ah feel panna strength kudukka 💪🏻… I'll always stand beside you 💯 Because some bonds are forever ❤️ And please da 😭 one small advice… adikadi azhuradhu konjam kammi pannu 🥺💔 Nee romba emotional soul nu theriyum… un heart romba soft 🤍 Kolandha manasu unakku 🧸✨ Adhanala dhaan chinna vishayam kooda unakku deep ah affect aagidum 😭 But nee strong ana ponnu 💪🏻🌸 Neraya times enakku nee aarudhal ah irundhiruka 🫂✨ Naan break aana moments la calm pannadhu nee dhaan 🥹 Sometimes en feelings ah kooda words illama purinjikitta 🤍 Nee oru pure-hearted person 🌷 Helping nature 🤝 caring mindset 🫶🏻 innocent soul 🧸… indha maari people romba rare 💖 Please yaarukkagavum unna maathikadha 🌸 Un kindness ah lose pannadha ✨ Life la yaar irundhaalum sari, yaar illanaalum sari… unakkunu oru identity create panniko 👑✨ Un dreams ah vittudhadha 🚀 Nee achieve panna pora things innum neraya iruku 💯 Financially independent ah iru 💸 Strong ah iru 💪🏻 Confidence oda iru 🌟 Because unnaala kandippa life la neraya periya vishayam panna mudiyum 🤍 Thank you for every memory 📸 every care 🤍 every support 🫂 every laugh 😂 and every little thing you did for me 🌸 Namma friendship enakku eppovume one of the most precious things in life dhaan 💖 Take care of yourself da 🌷 Proper ah sapdu 🍲 overthink kammi pannu 🥺 konjam more smile pannu 😊 and always remember — nee thaniya illa 🤍 Naan eppovume un pakkam dhaan iruppen 💯✨ Love you so much Sowmiyasri 💖🌸 Forever grateful that hostel gave me a beautiful soul like you 🫂✨"
+  },
+
+  "reshmaa": {
+    password: "reshh",
+    name: "Reshmaa",
+    message: "Some people enter our life and slowly become a part of our heart forever 💖 Nee enakku apdi oru person da 🥹 Akka oda brownie and unnoda cooking ku nan periya fan reshhhh✨ From 1st year to final year 🎓✨ namma journey full ah almost together dhaan pochu 🌸 Study pannadhu together 📚, assignments 😭, laughter 😂, stress 😩, random talks 🌙, fun moments 🤭, serious conversations 🫂… everything became beautiful because you were there 🤍 Honestly nee en life la romba romba special person 💫 Eppovume unakku en heart la oru special place irukum ❤️ No matter how much time passes ⏳ or where life takes us 🌍, that place will never change ✨ One thing I genuinely want to tell you 🥺🤍 nee ennai vida innum periya success achieve pannina kooda naan romba happy ah iruppen 🏆✨ In fact, adha paathu dhaan enakku santhosham adhigam irukum 💖 Because nee deserve panra success, happiness and peace romba adhigam 🌸 Nee hardwork panna, care panna, genuinely love panna therinja ponnu 💯✨ Daily un success ku naan pray panren 🤲🏻🌷 Kandippa nee life la romba periya heights reach pannuvinga 🚀 And thank you da… especially en hardest times la en kooda irundhadhukku 🫂😭 Some moments la naan romba weak ah irundhiruken… mentally tired ah, emotionally broken ah irundhiruken 💔 Aana appo en pakkathula stand pannadhu nee dhaan 🤍 Andha moments ah naan life la eppovume marakka maaten 🥹✨ Sometimes words vida presence dhaan mukkiyam… and your presence itself gave me strength 💪🏻🌸 Nee eppovume en health pathi concern pannuvinga 🥺🍲 \"Saptiya?\", \"rest edu\", \"health ah paathuko\" nu care pannradhu ellam chinna vishayam maari theriyalam… but for me adhu romba precious 🤍✨ Someone genuinely caring for us is one of the purest forms of love 🫂💖 Un family pathi sollanum na 🏡✨ Amma 👩🏻, appa 👨🏻, akka 👩🏻, papa 👶🏻, thambi 👦🏻… honestly ellarum romba pidikkum enakku 🤍 Such a warm and lovely family 🌸 I always feel happy seeing the love and bond you all share 🫶🏻✨ They raised such a beautiful soul 💖 If I ever hurt you knowingly or unknowingly 😭💔 truly sorry da 🥺🙏🏻 Never intentional ✨ Thank you for every single beautiful memory 📸✨ Every laugh 😂 every support 🫂 every care 🌸 every silly moment 🤭 and every time you stood beside me 💖 Life enga kondu ponaalum 🌍 distance vandhaalum 📍 daily talks koranjalum 📱 one thing will never change naan eppovume unakku iruppen 🤝🤍 Happy moments la celebrate panna 🥳 sad times la comfort panna 🫂 tired ah irundha motivate panna 🌸… I'll always stand with you 💯✨ Please always stay the same beautiful person you are 🌷 Caring heart 🤍 pure intentions ✨ soft nature 🌸… indha maari people romba rare 💖 Never lose that goodness because this world needs more hearts like yours 🫂✨ Take care of yourself da 🌷 Proper ah sapdu 🍲 konjam rest edu 🥺 smile more 😊 and  Nee happy ah peaceful ah irukanum nu dhaan en heart full ah wish panren 💖 Love you endlessly Reshmaa 🤍✨ Thank you for being one of the strongest and most beautiful parts of my college life 🌸🫂 Forever grateful for you 💫"
+  },
+
+  "subhashini": {
+    password: "subhashh",
+    name: "Subhashini Nachiar",
+    message: "School days la namma avlo close illa 😅 Honestly unna paatha appo nee romba rude ah irupa nu dhaan nenachen 😭🤭 Konjam strict ah, silent ah irundha nala apdi oru impression vandhuduchu 😂 Aana time pogapoga unna purinjikitta apram dhaan therinjidhu… nee evlo pasamana ponnu nu 🥹💖 Nee actually romba kind-hearted person 🤍✨ Care pannra way, concern kaatra way, affection kaatra small small moments ellam romba genuine 🌸 Sometimes sila per first la epdi theriyurangalo apdi iruka maataanga… nee adhukku best example 💫 Namma later close aanadhu enakku romba happy ah iruku 🫂✨ Because ippo unna pathi yosicha enakku first nyabagam varadhu un kindness dhaan 💖 Nee yaar mela care vachikiriyao avangalukku full heart oda irupa 🥺🤍 Adhu romba rare 🌷 Thank you for all the memories 📸✨ Namma share pannina laughs 😂 random talks 🌙 fun moments 🤭 ellame romba precious 💖 Nee en life la oru special person ah dhaan irupa 💫 Nee eppovume happy ah irukanum 😊 peaceful ah irukanum 🌸 and life la nee deserve panra ella happiness um success um kandippa unakku kidaikanum 🌟🚀 Naan heart full ah pray panren 🤲🏻✨ And one thing always remember 🥺🤍 — un kindness ah yum pasam ah yum yaarukkagavum maathikadha 🌷 Nee ippo irukura maariye irundha pothum… adhuve romba azhagu 💖✨ Life enga kondu ponaalum 🌍 naan eppovume unakku iruppen 🤝🤍 Happy moments la sirikka 😂 hard times la support panna 🫂 always 💯✨ Love you Subha 💖🌸 Really grateful that I got to know the real you 🥹✨"
+  },
+
+  "sushmitha": {
+    password: "sushhh",
+    name: "Sushmitha",
+    message: "I truly appreciate the care, love and kindness you showed me when I visited your home 🏡🤍 It honestly meant so much to me 🥹🫂 The way you and your family treated me made me feel so comfortable and happy ✨ I'll always remember those moments with a grateful heart 💖 You are such a wonderful person 🌸 Kind-hearted, caring and genuine 🫶🏻 People like you are really rare 🤍 I'm genuinely so happy to see you stepping into this new phase of life 🥰✨ There will be many new experiences 🌍, responsibilities 📚💼, challenges 💪🏻 and beautiful memories waiting for you 💫 But one thing I know for sure is  you'll handle everything with confidence, strength and positivity 🤩🌷 Because you are stronger and more capable than you realize 💖 And please always remember this 🥺🤍  if you ever feel stressed 😭, face any inconvenience 😔, feel low 🫂 or need help with anything at all… don't hesitate to reach out to me 📱✨ I'm always just a message away 😇 No matter how busy life gets or where life takes us 🌍, I'll always be there for you 🤝🤍 Wishing you endless success 🌟, growth 🌱, happiness 😊 and peace ☮️ as you begin this beautiful journey ✨ May all your hard work pay off and may you achieve everything your heart dreams of 💖🚀 All the very best 🌸✨ You've got this 💪🏻🤩"
+  },
+
+  "shreya": {
+    password: "shreysss",
+    name: "Shreya",
+    message: "Nee honestly oru different vibe da 🌸✨ Un presence itself romba positive ah irukum 🥹💖 Some people enter a place and automatically happiness spread aagum… nee apdi oru person 💫 Un energy, un smile 😊, un way of talking 🫶🏻 ellame oru calm and happy feeling kudukum 🤍 One thing I really admire about you 🥺✨ nee ellaroda opinion um kepa 🌷 Nee yaarayum ignore panna maata… everyone oda feelings and thoughts ku importance kudupa 💖 Adhu romba rare quality 💯 And adhanala dhaan people un kitte comfortable ah feel panraanga 🫂✨ Nee romba concerned person 🤍 Yaaravadhu sad ah irundha notice pannuva 🥺 Care kaatuva 🌸 Small small things la affection kaatuva 🫶🏻 Honestly indha maari positive vibe and pure-hearted people romba rare 💫 Please yaarukkagavum unna maathikadha 🌷 I really want you to stay exactly the same as you are now 🤍✨ Because un originality dhaan unna innum special ah maathudhu 💖 And un amma 🏡🤍 seriously romba sweet person 🥹✨ Her kindness and affection ellam romba pidikkum enakku 🌸 Especially her cooking 😭🍲💖 semmaaa! Adhuvum home-made warmth oda irukum 🫂✨ Un family oda affection paatha romba happy ah feel aagum 🌷 I genuinely wish only happiness for you 😊🌸 Nee life la eppovume peaceful ah irukanum ☮️ loved ah feel pannanum 💖 and un dreams ellam achieve pannanum 🌟🚀 Naan heart full ah pray panren 🤲🏻✨ And always remember this 🥺🤍 life la eppo unakku support venumnaalum, someone to listen venumnaalum, or just a comforting presence venumnaalum… naan eppovume iruppen 🤝🫂 No matter how life changes 🌍💫 Thank you for being such a beautiful positive soul 🌸✨ Indha world ku un maari people romba thevai 💖 Never lose that positivity, kindness and caring nature 🤍 Stay the same amazing person always Shreya 🥹🌷✨"
+  },
+
+  "sneka": {
+    password: "sneksss",
+    name: "Sneka",
+    message: "En nathanareeeee 😭💖 Nee honestly romba kind-hearted person da 🌸✨ Yaarukavadhu help venumna first ah nikkura aal nee dhaan 🫂🤍 Un helping nature, caring mindset and soft heart ellame romba genuine 🥹💫 Indha maari pasamana people romba rare 💖 Un kooda irundha moments ellame romba fun and memorable 😂🌷 Nee irundha atmosphere itself light ah happy ah irukum ✨ Sometimes small gestures la kooda evlo care irukum nu kaamchiduva 🫶🏻 Adhu dhaan unna innum special ah maathudhu 🤍 Life la nee deserve panra ella happiness um success um kandippa unakku kidaikanum 🌟🚀 Naan heart full ah wish panren 🤲🏻💖 Nee eppovume happy ah 😊 peaceful ah 🌸 and surrounded by people who truly value and love you irukanum 🫂✨ No matter where life takes us 🌍, always stay the same kind and beautiful soul 🥹🤍 Un goodness ah yaarukkagavum maathikadha 🌷 All the very best for your future Sneka 💖✨ Nee kandippa life la neraya periya vishayam achieve pannuvinga 🌸🚀"
+  },
+
+  "samyuktha": {
+    password: "saam",
+    name: "Samyuktha",
+    message: "Honestly namma rendu perum pesratha vida kalaichitu irukradhu dhaan adhigam 😭😂 Vambu 😤, teasing 🤭, random arguments 🥲, roast sessions 🔥… literally Tom and Jerry maari dhaan eppovume iruppom 🐭🐱✨ Sometimes namma conversation full ah serious ah start aagum… but somehow adhuvum kalaaipu la dhaan mudiyum 😂💖 Aana indha ellam fun and chaos kulla kooda oru genuine bond iruku 🫂🤍 Because no matter evlo kalaichalum, evlo sandai potalum, I've always seen the true care and concern you have for people 🌸✨ Adhu dhaan unna different ah maathudhu 💫 Nee oru really good vibed girl da 😭💖 Un presence itself happy ah irukum ✨ Sometimes stress ah irundhaalum, mood off ah irundhaalum, un kooda konjam neram spend panna automatically light ah feel aagum 🥹🌷 Un energy la oru fun, comfort and positivity iruku 🤍 Namma rendu perum eppovume oruthara oruthar kalaichitu iruppom 😭😂 Aana honestly those are some of my favorite memories 💫 Random counters 🤭 unnecessary fights 😤 funny reactions 😂 ellame ippo yosicha semma precious ah feel aagudhu 📸✨ Sometimes people think caring means always serious ah irukanum nu… but un care mostly fun kulla dhaan irukum 🥺🤍 And adhu romba genuine 🌸 Nee yaar mela care vachikiriyao avangalukku silently concern kaatuva 🫶🏻 Sometimes words la kaamika maata… but actions la theriyum 💖 Adhu dhaan romba special ✨ I've genuinely seen your good heart 🥹🌷 One thing I want you to always remember 🤍 no matter how much we tease each other 😭😂 or act like enemies sometimes 🐭🐱… naan eppovume unakku iruppen 🤝🫂 Life enga kondu ponaalum 🌍 distance vandhaalum 📍 daily talks koranjalum 📱 if you ever need someone to listen, support or just be there… naan kandippa iruppen 💯✨ Nee eppovume happy ah irukanum 😊🌸 Peaceful ah irukanum ☮️ and surrounded by good people who truly understand your value 💖 Nee deserve panradhu happiness and love dhaan 🫂✨ And please… ippo irukura maariye iru 🥺🤍 This fun vibe, positive energy, caring heart and crazy personality 😭💖 indha ellame dhaan unna unique ah maathudhu 🌷 People with this kind of vibe are honestly rare 💫 Thank you for every laugh 😂 every roast 🤭 every silly fight 😤 every comforting moment 🫂 and every beautiful memory 📸✨ Namma Tom and Jerry bond enakku eppovume special dhaan 🐭🐱💖 Take care of yourself da 🌸 Smile more 😊 overthink kammi pannu 🥺 and always remember — even if we keep kalaaichifying each other forever 😭😂 I'll still always care for you and be there for you 🤍✨ Love you Samyuktha 💖🌷 Forever my favorite Tom and Jerry partner 😭🐭🐱✨"
+  },
+
+  "ashwini": {
+    password: "ashwiniii",
+    name: "Ashwini",
+    message: "Nee honestly enga gang oda amma maari da 😭💖 Eppovume ellarayum paathukura way, care pannra way ellame romba special 🫂🌸 Unakku right na right 👍🏻 wrong na wrong 👏🏻 Nee honest ah, genuine ah irupa and adhu dhaan unna innum respect panna vaikkudhu 💖 Nee romba kind-hearted soul 🥹🤍 Indha maari genuine people romba rare 🌷 And un cooking 😭🍲✨ semmaaaa! Saptaale home maari comfort feel varum 🏡💖 Honestly I like you so much da 🫶🏻 Nee eppovume happy ah 😊 peaceful ah 🌸 and successful ah 🌟 irukanum nu heart full ah wish panren 🤲🏻✨ Please always stay the same caring and genuine person 🤍💫"
+  },
+
+  "srinithi": {
+    password: "srinithiii",
+    name: "Srinithi",
+    message: "Nee honestly oru teddy bear maari da 😭💖 Cute ah, soft ah, positive vibe oda irupa 🌸✨ Sometimes apo apo zone out aagiduva 😭😂 aana adhellam un cute personality oda part dhaan 🤭💫 One thing I really like about you 🥹🤍 nee ellaoroda point of view um yosippa 🌷 Nee yaar feelings um easy ah ignore panna maata 🫂 That caring and understanding nature is really rare 💖 Adhu dhaan unna innum special ah maathudhu ✨ Nee romba caring soul 🌸 Un presence itself calm and comforting ah irukum 🤍 Namma share pannina moments ellame romba precious 📸✨ I genuinely wish only happiness 😊 success 🌟 and peace 🌸 for you in life 💖 Nee deserve panra ella nalladhum kandippa unakku kidaikanum 🚀🤲🏻 And always remember 🥺🤍 no matter where life takes us 🌍 if you ever need support, comfort or someone to stand beside you 🫂 naan eppovume iruppen 💯✨ Stay the same cute, caring and positive soul always Srinithi 🧸💖✨"
+  },
+
+  "priyadarshini": {
+    password: "jeevamama",
+    name: "Priya Darshini",
+    message: "Honestly sila per kooda pasama pesratha vida vambuluka dhaan nalla irukum 😭😂 Nee apdi dhaan Priya 🤭💖 Namma conversations la teasing, kalaaipu, random fun ellame adhigam 🌸✨ Aana adhu kulla irukura bond romba genuine 🫂🤍 And innocent na honestly adhu nee dhaan 😭🧸💖 Un reactions, un way of talking, un mindset ellame romba pure ah irukum 🌷 Indha maari innocent souls romba rare ✨ First year la irundhu final year varaikum naan unna paathutu iruken 🎓💫 One thing I really admire about you 🥹🤍 nee eppovume constant ah dhaan iruka 🌸 Same affection, same vibe, same way of talking 💖 People change aagalam, situations maaralam… aana nee mattum eppovume ore maari dhaan irupa ✨ Adhu romba special 🌷 Sanda vandhalum 😭 oru misunderstanding irundhalum… nee dhaan first pesuva 🤍 Adhu un good heart ah kaamikkudhu 🫂 Nee ego vida relationship ku importance kudupa 💖 And honestly adhu romba rare 🌸 Nee romba nalla ponnu da 🥹✨ Please ipdiye iru 🤍 Indha innocence 🧸 kindness 🌷 and genuine heart 💖 yaarukkagavum maathikadha ✨ I genuinely wish only happiness 😊 peace 🌸 and success 🌟 for you in life 💫 Nee deserve panra ella nalladhum kandippa unakku kidaikanum 🚀🤲🏻 And always remember 🥺🤍 no matter where life takes us 🌍 naan eppovume unakku iruppen 🫂✨ Love you Priya 💖🌸"
+  },
+
+  "dhanusiya": {
+    password: "dhanusehh",
+    name: "Dhanusiya",
+    message: "Honestly Dhanusiya naale oru vibe dhaan 😭💖 Nee enga irundhaalum anga automatically happiness and fun vandhurum 🌸✨ Un presence itself romba light ah, happy ah irukum 🫂💫 1st year la irundhe namma pesitu irukom 🎓🤍 Appove theriyum nee romba nalla ponnu nu 🥹🌷 Un heart romba pure 💖 Veguliyana ponnu 😭🧸 chinna chinna things ku kooda emotional ah feel panniduva… aana adhu dhaan un innocence and soft heart ah kaamikkudhu ✨ Nee eppovume happy ah 😊 peaceful ah 🌸 irukanum nu dhaan heart full ah wish panren 🤲🏻💖 Nee deserve panra ella happiness um success um kandippa unakku kidaikum 🌟🚀 And one thing always remember 🥺🤍 \"yarum illa\" nu oru naalum nenachikadha 🫂✨ Naan irukken 💖 En family unakkum family dhaan 🏡🤍 Eppo venalum nee vaa 🌸 Without hesitation ✨ Nee thaniya illa da 💫 Life enga kondu ponaalum 🌍 naan eppovume unakku iruppen 🤝🤍 Stay the same sweet, innocent and beautiful soul always Dhanusiya 🥹💖✨"
+  },
+
+  "reenajasmine": {
+    password: "reens",
+    name: "Reena Jasmine",
+    message: "Honestly last ah piriyura time la dhaan namma innum close anom 🥹💖 Sometimes late ah vandha bonds kooda romba special ah maaridum… namma bond apdi dhaan 🌸✨ I like you so much da 🫂🤍 Nee romba sweet person 🌷 Caring soul 💖 and beautiful heart oda iruka 🥹✨ Especially orutharoda efforts ah appreciate pannra quality un kitte irukradhu romba rare 🌸 Small things kooda notice panni appreciate pannuva 🤍 Adhu people ku evlo happiness kudukum nu unakku theriyadhu 💫 And honestly neraya vishayathula nee enna maariye iruka 😭💖 Adhanala dhaan un kooda pesumbodhu oru comfortable feeling varum 🫂✨ Sometimes un thoughts, reactions ellam paatha \"same pinch\" nu feel aagum 😂🌸 Nee eppovume ipdiye sirichutte 😄 happy ah 😊 peaceful ah 🌷 irukanum nu heart full ah wish panren 🤲🏻💖 Un smile and positive vibe eppovume apdiye irukanum ✨ And always remember 🥺🤍 no matter where life takes us 🌍 naan eppovume unakku iruppen 🫂✨ Support venumna, comfort venumna or just someone to listen venumna… always 💯💖 Stay the same sweet, caring and beautiful soul always Reena 🌸🤍✨"
+  },
+
+  "preethi": {
+    password: "mynametwin",
+    name: "Preethi",
+    message: "En name twin 😭💖 Namma avlo close illa naalum 🥹 whenever I see you automatically oru smile vandhudum 😊✨ Un presence itself romba calm and positive ah irukum 🌸💫 Nee honestly romba kind-hearted person 🤍 Caring soul 🫂 and beautiful human inside and outside 💖✨ Un way of talking, smiling and treating people ellame romba genuine 🌷 Sometimes sila per kitta romba close ah illa naalum, avanga mela oru soft corner irukum 🥹🤍 Nee enakku apdi dhaan ✨ Unna paathaale happy ah feel aagum 🌸😊 Nee eppovume happy ah 💖 peaceful ah 🌷 and surrounded by good people irukanum nu heart full ah wish panren 🤲🏻✨ Life la nee deserve panra ella happiness um success um kandippa unakku kidaikanum 🌟🚀 Naan daily pray panren 🫂🤍 Please always stay the same sweet, kind and beautiful soul 🥹🌸✨"
+  },
+
+  "nithyasree": {
+    password: "thangachii",
+    name: "Nithyasree",
+    message: "Honestly unna enakku romba pudikum da 🥹💖 Un kitta enakku oru sister maari bond kedachruku 🫂✨ Adhu dhaan unna innum special ah feel panna vaikkudhu 🌸🤍 Namma share pannina memories ellame enakku romba precious 📸💫 Laughs 😂 talks 🌙 fun moments 🤭 support 🫂… everything became beautiful because of you 💖 Nee irundhaale oru comfort and peaceful feeling varum 🥹✨ Life la nee eppovume happy ah 😊 peaceful ah 🌷 and successful ah 🌟 irukanum nu heart full ah wish panren 🤲🏻💖 Nee deserve panra ella nalladhum kandippa unakku kidaikanum 🚀✨ And if I ever hurt you knowingly or unknowingly 😭💔 truly sorry da 🥺🤍 Adhu intentional ah illa… sometimes situations nala apdi nadandhirukum 🌸 Thank you for every beautiful memory 🫂✨ every care 💖 and every moment we shared together 🌷 Namma bond enakku eppovume special dhaan 🤍💫 Stay happy always Nithya 🥹🌸✨"
+  },
+
+  "priyanka": {
+    password: "priyuuu",
+    name: "Priyanka",
+    message: "Life la neraya struggles face panniruka ponnu nee 🥺💔 Aana athanala weak aagala… innum strong ah dhaan maari iruka 💪🏻🌸 Honestly adhuve romba admirable ✨ Evlo kashtam vandhalum somehow smile pannitu move on aagura strength un kitte iruku 🫂💖 And one thing I truly believe 🤍 inime un life full ah bright ah dhaan irukum 🌅✨ Nee face pannina kastangalukellam kandippa oru azhagana future wait pannitu iruku 🌸 Naan heart full ah pray panren 🤲🏻💖 Nee eppovume happy ah 😊 peaceful ah 🌷 and successful ah 🌟 irukanum nu ✨ Nee honestly oru semma jolly character 😭😂 Enga irundhaalum anga laughter kandippa irukum 🤭💫 Ellarayum sirikka vaipa 🫂✨ Sometimes people own pain ah marachitu mathavangala happy ah vaipaanga… nee apdi oru soul 💖 And talented girl nee 🌟✨ Unakku neraya potential iruku 🚀 Kandippa nee life la periya heights reach pannuvinga 🏆💫 Naan genuinely adha paakanum nu wish panren 🥹🤍 One thing always remember 🥺🌸 no matter what happens in life, nee thaniya illa 🫂💖 Eppovume unakkaga naan iruppen 🤝✨ Support venumna, comfort venumna or just someone to stand beside you… always 💯🤍 Please always ipdiye happy ah sirichitte iru 😊✨ Un smile and vibe romba azhagu 🌷💖 Love you Priyanka 🤍🌸 You deserve all the happiness in the world 🥹✨"
+  },
+
+  "renugadevi": {
+    password: "kuttyrenuga",
+    name: "Renuga Devi",
+    message: "1st year la irundhu final year varaikum 🎓💫 namma journey la neraya memories iruku 🥹🌸 Laughs 😂 fun moments 🤭 random talks 🌙 and even sanda 😭💔 ellame ippo yosicha romba precious ah feel aagudhu ✨ Namma rendu perum sila times sanda potu pesama kooda irundhirukom 🥺 Adhellam nenacha konjam kastama irukum 💔 If I ever hurt you knowingly or unknowingly, truly sorry da 🤍🙏🏻 Sometimes situations, misunderstandings nala apdi nadandhirukum… but one thing always true — unna enakku romba pudikum 🫂💖 No matter evlo fights vandhalum 🌸 un mela irundha care and affection oru naalum korayala ✨ Nee en life la special person dhaan 🤍 And one thing always remember 🥺🌷 life la endha phase vandhalum, happy times ah irundhalum 😊 hard times ah irundhalum 😭 naan eppovume unakkaga iruppen 🤝🫂 Support venumna, comfort venumna or just someone to stand beside you… always 💯✨ Nee eppovume happy ah 😊 peaceful ah 🌸 and successful ah 🌟 irukanum nu heart full ah wish panren 🤲🏻💖 Thank you for all the memories 🫂✨ and for being part of my college life 🌷🤍 Love you Renuga 💖✨"
+  },
+
+  "renusree": {
+    password: "renusreeartist",
+    name: "Renusree",
+    message: "Nee honestly romba silent soul da 🥹🌸 Aana andha silence kulla romba azhagana heart iruku 💖✨ Nee pesradhu kammi ah irundhalum, un actions la neraya affection theriyum 🫂🤍 And un talent 😭🎨✨ semmaaaa! Nee oru amazing artist 🌷 Un drawings la evlo effort, creativity and heart irukum nu paathaale theriyum 💫 One thing I can never forget 🥹🤍  naan ketona nee varanjuttu irundha drawing ah enakku kuduthadhu 🎨💖 Honestly adhu enakku romba special ✨ Adha naan eppovume bathrama vachuppen 🫂🌸 Because adhu just oru drawing illa… adhu un effort and affection 💫 Nee eppovume happy ah 😊 peaceful ah 🌷 and successful ah 🌟 irukanum nu heart full ah wish panren 🤲🏻💖 Un talent unna kandippa romba periya heights ku kondu pogum 🚀✨ Please always stay the same sweet, calm and genuine soul 🤍🌸"
+  },
+
+  "niveditha": {
+    password: "niveee",
+    name: "Niveditha",
+    message: "Nee honestly romba sweet girl da 🥹💖 Un way of talking, caring and being around people ellame romba genuine 🌸✨ And talented person nee 🌟✨ Unakku neraya potential iruku 🚀 Kandippa life la neraya periya things achieve pannuvinga 💫 Nee eppovume happy ah 😊 peaceful ah 🌷 and successful ah 🌟 irukanum nu heart full ah wish panren 🤲🏻💖 All the very best for your future Nivee 🫂✨ Stay the same sweet and beautiful soul always 🤍🌸"
+  },
+
+  "prasanna": {
+    password: "prasss",
+    name: "Prasanna",
+    message: "Nee honestly romba innocent girl da 🥹🧸💖 Enakku unna romba romba romba pudikkum 😭🤍 Un kitta pesumbodhu eppovume romba varushama palagi pesra maari oru comfortable feeling varum 🫂✨ Adhu dhaan unna innum special ah feel panna vaikkudhu 🌸 Nee romba talented ponnu 🌟📸 Especially photos edukkura way semmaaaa 😭✨ Un creativity and perspective romba different ah irukum 💫 Chinna details kooda azhaga capture pannuva 💖 And one thing I really like about you 🥹🤍 edhu naalum ketu therinjikura attitude 🌷 Curiosity irukradhu romba periya quality ✨ Please indha attitude ah apdiye vachiko 💯 Future la idhu unakku kandippa romba use aagum 🚀🌸 Learning mindset irukura people dhaan life la neraya achieve pannuvaanga 💖 If I ever hurt you knowingly or unknowingly 😭💔 truly sorry da 🥺🤍 And thank you for every beautiful memory 📸✨ every conversation 🌙 every laugh 😂 and every moment 🫂 Nee eppovume happy ah 😊 peaceful ah 🌷 and successful ah 🌟 irukanum nu heart full ah wish panren 🤲🏻💖 No matter where life takes us 🌍, nee eppovume en heart la special place vachirupa 🤍✨"
+  },
+
+  "praveena": {
+    password: "praveenaaa",
+    name: "Praveena",
+    message: "Nee honestly romba silent girl da 🥹🌸 Aana andha silence kulla romba kind-hearted soul iruku 💖✨ Un calm nature and soft heart romba special 🌷 Nee eppovume happy ah 😊 peaceful ah 🌸 and successful ah 🌟 irukanum nu heart full ah wish panren 🤲🏻💖 All the very best for your future Praveena 🚀✨ Nee deserve panra ella nalladhum kandippa unakku kidaikanum 🌸🤍 Stay the same sweet and kind person always 🫂✨"
+  },
+
+  "pushpasri": {
+    password: "sriii",
+    name: "Pushpa Sri",
+    message: "Nee honestly romba nalla ponnu da 🥹💖 Un heart romba pure and genuine 🌸✨ Namma moments la semmaya ellathayum kalaaichitu 😭😂 fun ah maathiduva 🤭💫 Un kooda irundhaale atmosphere happy ah maaridum 🫂✨ Nee eppovume ipdiye sirichitte 😊 fun vibe oda 🌷 happy ah irukanum nu heart full ah wish panren 🤲🏻💖 And one thing always remember 🥺🤍 \"yarum illa\" nu oru naalum nenachikadha 🫂✨ Naan irukken 💖 En family un family maari dhaan 🏡🤍 Eppo venalum nee vaa 🌸 Without hesitation ✨ Nee thaniya illa da 💫 Life la edhavadhu kashtam vandhalum 😭 romba depress aagatha da 🥺 Everything will slowly become okay 🌷 Nee stronger than you think 💪🏻🤍 Konjam rest edu, smile pannu 😊 and un heart ah romba kashtapaduthaadha 💖 Life enga kondu ponaalum 🌍 naan eppovume unakkaga iruppen 🤝🤍 Stay the same sweet, caring and fun soul always Sriii 🥹💖✨"
+  },
+
+  "sandhiya": {
+    password: "sandyyy",
+    name: "Sandhiya",
+    message: "Nee honestly romba talented ponnu da 🌟💖 Creative ah yosikkura way, things handle pannra way ellame romba special 🥹✨ Edhavadhu therinjirundha adha others ku solli kudukkura quality un kitte irukradhu romba admirable 🌸🫂 Nee help pannradhu genuine ah irukum 🤍 And positive soul nee 😭🌷 Un vibe itself romba calm and happy ah irukum ✨ Sometimes stress ah irundhaalum un kooda pesina konjam light ah feel aagum 🥹💖 Neraya times enakkaga nee vandhiruka 🫂🤍 Support panniruka, stand panniruka, help panniruka 🌸 Adhellam naan eppovume marakka maaten ✨ Honestly enakku romba pudicha ponnu nee 💖 Nee eppovume happy ah 😊 peaceful ah 🌷 and successful ah 🌟 irukanum nu heart full ah wish panren 🤲🏻💫 Un talent and creativity unna kandippa romba periya heights ku kondu pogum 🚀✨ Please always stay the same positive, caring and creative soul 🥹🤍🌸"
+  },
+
+  "jenny": {
+    password: "jennyyy",
+    name: "Jenny",
+    message: "Honestly un vibe semmaya irukum da 😭💖 1st year la neraya unnala sirichirukken 😂🌸 Un fun, un reactions, un way of talking ellame atmosphere ah happy ah maathidum ✨🫂 Ippo final year la unna romba miss panren 🥹💔 Time evlo fast ah poiduchu nu feel aagudhu 🌷 Namma share pannina memories 📸 laughs 😂 fun moments 🤭 ellame enakku romba precious 💖 And honestly unna neraya thittirukken 😭🥺 Aana adhellam irundhalum nee thirumba enta dhaan varuva 🤍🫂 Adhu dhaan un good heart ah kaamikkudhu 🌸 If I ever hurt you knowingly or unknowingly 💔 truly sorry da 🥺🙏🏻 Never intentional ✨ Thank you for every beautiful memory 🫂💖 every laugh 😂 every support 🌷 and every moment ✨ Nee enakku romba special person 🤍 One thing always remember 🥺🌸  eppovume naan unakkaga iruppen 🤝💖 So edhukkum romba kavala padatha 🫂✨ Happy ah iru 😊 smile pannitu iru 🌷 Everything will become okay 🤍 Love you Jenny 💖✨ Forever grateful for all the memories 🥹🌸"
+  },
+
+  "harini": {
+    password: "hariniiirep",
+    name: "Harini",
+    message: "The repppp 😭💖 Honestly unnoda leadership quality semma da 🌟✨ Ellarayum handle pannra way, responsibilities eduthukkura way, manage pannra way ellame romba admirable 🥹🌸 Nee oru born leader maari irupa 💫 And unna maari genuine, loving and caring person honestly romba rare 🤍🫂 Nee yaar mela care vachikiriyao avangalukku full heart oda irupa 🌷 Adhu dhaan unna innum special ah maathudhu 💖 Nee romba talented girl da 🌟✨ Unakku neraya potential iruku 🚀 Kandippa life la romba periya heights reach pannuvinga 🏆💫 Naan heart full ah wish panren 🤲🏻💖 Nee eppovume happy ah 😊 peaceful ah 🌸 and successful ah 🌟 irukanum nu ✨ And one important thing 😭🤍 maranthratha daaaa 🥺🫂 Enakku unna romba pudikum 💖✨ Namma memories ellame eppovume special dhaan 🌸 All the very best for everything in life Harini 🚀🤍 Stay the same genuine, caring and amazing soul always 🥹✨"
+  },
+
+  "diviya": {
+    password: "akkooovv",
+    name: "Diviya Akka",
+    message: "Honestly, ungala pathi yosikkumbodhe enakku first nyabagam varadhu  strength 🥹🤍 Nee life la evlo struggles face pannalum, evlo pain irundhalum, still strong ah ninnu ellarayum paathukitu move forward aagura way honestly romba inspiring 🌸✨ Sometimes people smile pannitu irupaanga… aana andha smile ku pinnadi evlo pain irukum nu yarukkum theriyadhu 💔 Aana adhellam irundhalum nee eppovume caring ah, loving ah, kind ah dhaan irupa 🫂💖 Nee oru senior mattum illa ka… enakku sister maari 🦋🤍 Oru akka maari scold pannuva 😭💖 care pannuva 🫂 support pannuva 🌸 and silently strength kuduppa ✨ Un presence itself romba comforting 🥹🌷 Life la sila per namakku blood relation illa naalum family maari feel aagiduvaanga… nee enakku apdi dhaan 💫 Honestly ungala romba miss panren kaaa 😭💔 Daily paaka mudiyama, random talks illaama, un presence illaama konjam empty ah feel aagudhu 🥺🌸 One thing I truly admire about you 🤍✨  evlo kastam irundhalum mathavanga mela care ah korakka maata 🫂 Nee un pain ah silent ah carry pannitu, still others ku strength ah irupa 🌷 That patience, courage and beautiful heart of yours are honestly rare 💖 Please always remember this ka 🥺🤍 nee oru naalum thaniya illa 🫂✨ Happy moments la celebrate panna 🥳 hardest days la support panna 😭🌸 weak ah feel panna strength kudukka 💪🏻… naan eppovume un kooda iruppen 🤝💖 No matter what happens in life, my love, care and support for you will never change 🌍✨ Nee deserve panradhu pain illa ka… happiness 😊 peace ☮️ unconditional love 💖 and all beautiful things in this world 🌸✨ Inime unga life full ah brightness, healing and happiness mattum dhaan irukanum nu heart full ah pray panren 🤲🏻💫 Ungala maari genuine soul romba rare 🥹🤍 Nee yaar life la irukkingalo avangalukku kandippa oru blessing dhaan 🌷 And I feel really lucky that life gave me an akka like you 💖 Thank you for every advice 🌸 every care 🤍 every comforting word 🫂 every smile 😊 and every memory ✨ Sometimes unga few words itself enakku romba strength kuduthuruku 🥹💫 Adhellam naan eppovume marakka maaten 🤍 Please take care of yourself too ka 🥺🌷 Ellarayum paathukumbodhu unga heart ah yum konjam paathukonga 💖 Rest edunga 🫂 Smile pannunga 😊 and konjam unga happiness ku importance kudunga ✨ Because you deserve it all 🌸 No matter where life takes us 🌍 or how busy life becomes ⏳… enakku nee eppovume special dhaan 💞 Ungaloda place en heart la eppovume permanent 🤍✨ I love you endlessly Akkoovv 💎 Forever your thangachi 🫂🦋✨"
+  },
+
+  "jone": {
+    password: "sweetestbrother",
+    name: "Jone Sebastin",
+    message: "My Gurunatharrr 🙌🏻 Honestly unga maari mindset vechurukura people romba rare bro 🥹💖 \"Ennala mudiyala naalum atleast avangalachu andha height reach pannanum\" nu nenakkura heart ellarkittayum irukaadhu 🌸✨ Adhu dhaan unga greatness 💫 Mathavanga growth ah genuinely happy ah paakura soul romba rare 🤍 Neenga enakku just oru friend illa bro… romba special person 🫂💖 Sweetest brother ✨ and one of the most inspiring souls 🥹🌷 Ungaloda kindness, support and positivity ellame romba genuine 🤍 And music pathi sollanum na 😭🎶✨ You're not just a wonderful musician but also a truly inspiring person with the kindest heart 💖 Ungaloda music happiness spread pannum 🌸 and unga soul warmth spread pannum wherever you go 🤩✨ Seriously sila per talent nala shine pannuvaanga… aana neenga talent um heart um rendu vechurukinga 💫 Ungaloda dedication, passion and hardwork paatha romba inspiring ah irukum 🥹🎵 I genuinely believe one day neenga romba periya heights reach pannuvinga 🚀🌟 Because unga talent ku limit eh illa ✨ And honestly adha paaka naan romba excited 🤍 May your life always be filled with laughter 😂 love 💖 peace 🌸 and melodies as beautiful as your heart 🎶✨ Nee eppovume happy ah 😊 successful ah 🌟 and surrounded by people who truly value you irukanum 🤲🏻💫 Please keep shining ✨ keep inspiring 🌷 and never stop chasing your dreams 🚀🎵 Because this world definitely needs more people like you 🤍🥹 No matter how much success comes 🏆 please ippo irukura maariye humble ah, kind ah and genuine ah irunga 🌸✨ Adhu dhaan unga biggest beauty 💖 Wishing you endless happiness, success and beautiful moments always 🤍🎶🌷"
+  },
+
+  "maya": {
+    password: "mayakutty",
+    name: "Maya",
+    message: "Nee enakku just oru friend illa ma… little sister 🥹💖 Romba caring soul 🌸✨ Un heart evlo soft and genuine nu enakku nalla theriyum 🤍 Nee care pannra way, concern kaatra way, small small things la affection kaatra way ellame romba special 🫂💫 Especially ennoda hardest times la nee en kooda irundhadha naan eppovume marakkave maaten 😭🤍 Sometimes words vida presence dhaan mukkiyam… and appo en pakkathula ninnu support pannadhu nee dhaan 🌸✨ Adhu enakku romba periya comfort 💖 Nee enakku romba special ma 🥹🫂 Edhu naalum unta dhaan share panna thonum 🌷 Happy moments 😊 sad moments 😭 random thoughts 🌙 everything ✨ Because un kitta pesumbodhu oru safe and peaceful feeling varum 🤍 And one thing I really want to tell you 🥺💖 Divi akka pona apram en life la vandha person nee 🫂✨ Avangala yaaralayum replace panna mudiyadhu 🤍 Aana avanga poita apram irundha andha emptiness ah konjam kooda feel panna vidaama paathukitadhu nee dhaan 🌸😭 Adhu enakku eppovume romba special 💫 Nee eppovume happy ah 😊 peaceful ah 🌷 loved ah 💖 and successful ah 🌟 irukanum nu heart full ah pray panren 🤲🏻✨ Nee deserve panra ella nalladhum kandippa unakku kidaikanum 🚀🌸 And always remember this ma 🥺🤍 no matter what happens in life 🌍, no matter how hard things become 😭… naan eppovume unakkaga iruppen 🤝🫂 Support venumna, comfort venumna or just someone to listen venumna… always 💯✨ Nee oru naalum thaniya illa 💖 Please ipdiye iru ma 🧸🌸 Indha caring heart 🤍 innocent soul ✨ and beautiful affection 💖 yaarukkagavum maathikadha 🌷 Love you so much Maya Kutty 🥹 Forever my little sister 🫂✨"
+  },
+
+  "aswin": {
+    password: "aswineyyy",
+    name: "Aswin",
+    message: "To my first and forever best friend 🤩🤍 College gave me many memories 🎓✨ but the most precious one is definitely you 🥹💖 From the beginning till now, you've been one of the most important people in my life 🌸 No matter what happened, nee en pakkathula dhaan irundha 🫂✨ During my worst phases 😭 when I was low, confused, mentally tired or completely broken 💔… you never left me. You stood beside me without judging me, without getting irritated and without walking away 🥺🤍 Honestly, adhu dhaan real friendship 💫 You cheered me up when I couldn't even smile 😂🥳 You supported me when I felt alone 🫂✨ You motivated me when I wanted to give up 💪🏻🌸 And the most special thing is… you understood me even when I couldn't explain my feelings 🥹💖 Sometimes even words illaama en mind ah purinjikitta 🤍 In this world la neraya per vandhanga, close ah irundha maari nadandhanga… but sila per backstab pannanga 🥲💔 Aana nee mattum apdi illa 🌸 You stayed genuine, loyal and caring throughout everything ✨ Through you, I understood what true friendship really means 🫂🤍 Namma share pannina memories ellame enakku romba precious 📸💫 From random laughs 😂 silly fights 😤 late night talks 🌙 emotional moments 😭 to fun memories 🤭… every single thing became special because it was with you 💖 I truly want to see you successful 🌟🚀 and genuinely happy 😊✨ in life. Nee deserve panra happiness, peace and success ellame kandippa unakku kidaikanum 🌸🤲🏻 And the day you achieve your dreams 🏆💖 I promise naan dhaan first ah biggest smile oda celebrate pannuva 🥳🤍 Because un success enakku avlo important 🫂✨ I'm honestly so grateful for you 🥹🌷 I don't just want you as my best friend now 🙂‍↔️ I want you as my bestest friend and brother forever ♾️🤍 No matter where life takes us 🌍 No matter how busy life becomes ⏳ No matter how much things change 🌸 One thing will never change naan eppovume unakkaga iruppen 🤝💖 To support you 🫂 To motivate you 💪🏻 To listen to you 🌷 To celebrate your happiness 🥳 And to stand beside you in every phase of life ✨ Thank you for never giving up on me 🥹🤍 Thank you for being my comfort person 🌸 Thank you for being the purest and strongest friendship in my life 💫 Love you endlessly da 💖🫂✨"
+  },
+
+  "vishwapooja": {
+    password: "vp",
+    name: "Vishwa Pooja",
+    message: "As college life comes to an end 🎓✨, I just want to say how proud and happy I am to have seen your journey closely 🥹🤍 Through all the struggles and challenges 😭💪🏻, you stayed strong, positive and kept moving forward 🌸✨ That strength is something I'll always admire 💖 Thank you for all the beautiful memories 📸🥳, support 🫂 and moments we shared during these years 🌷 College may be ending, but the respect, care and support I have for you will never change 🤍✨ No matter where life takes us 🌍, always remember that I'll be there for you in every phase of life 🤝💖 Wishing you endless happiness 😊 peace 🌸 good people ✨ and all the success you truly deserve 🌟🚀 Take care of yourself and keep shining always 🥹 All the very best for your future 🥰🤍"
+  },
+
+  "sam": {
+    password: "samehhh",
+    name: "Sam",
+    message: "Such a talented guitarist da 😭🔥 Seriously nee guitar vaasikumbodhu semma vibe 🎶✨ Nee irundhaale andha edame fun ah, energetic ah maaridum 🥳🌸 Un presence itself full positive vibe 💫 Un passion for music and talent honestly vera level 🎸🤍 Kandippa nee music industry ah rock panna pora 🌟🚀 Rockstar Sam nu sollradhukku full deserving 😭🔥 Nee eppovume happy ah 😊 successful ah 🌸 and surrounded by good vibes irukanum nu heart full ah wish panren, edhan nenachum feel pannatha pathukalam🤲🏻💖 Keep chasing your dreams and never stop making music 🎶✨ All the very best Rockstar Sam 🤘🏻🌟💖"
+  },
+
+  "shreesundari": {
+    password: "shreee",
+    name: "Shreesundari",
+    message: "Nee honestly romba kind soul da 🥹🌸 Eppovume nalla listener ah irupa 🫂✨ Yaar pesnalum patiently kekura quality romba rare 💖 Sometimes people just listen to reply… aana nee genuinely purinjika try pannuva 🤍 Adhu dhaan unna innum special ah maathudhu 🌷 Nee eppovume happy ah 😊 peaceful ah 🌸 and surrounded by positivity irukanum nu heart full ah wish panren 🤲🏻💖 Life la quality people ah miss panniratha da 🫂✨ Unna genuinely value pannra people oda dhaan iru 🌷 Because nee deserve panradhu genuine happiness and good souls 🤍 And edhu naalum update pannu da 😭✨ Life enga kondu ponaalum contact la iru 🌍🫂 All the very best for your future 🌟🚀 Nee deserve panra ella success um happiness um kandippa unakku kidaikanum 💖✨"
+  },
+
+  "peer": {
+    password: "thambiiii",
+    name: "Peer",
+    message: "College la trustworthy ana oru friend to brother na honestly adhu nee dhaan thambi 🥹🤍✨ Indha college life la neraya per vandhanga, pesnanga, close ah irundhanga… aana romba few people dhaan genuinely heart ku close aavanga 🌸 And nee appadi oru person 💖 Namma bond enakku romba special da 🫂✨ Un kitta pesumbodhu oru safe and comfortable feeling varum 🤍 Yedhavadhu share panna bayam irukaadhu 🌷 Because nee judge panna maata, misunderstand panna maata and eppovume genuine ah dhaan irupa 💫 Honestly nee eppovume en heart la oru special place la dhaan iruppa 🥹💖 Adha yaaralayum replace panna mudiyadhu ✨ Life la trust panna mudiyura people romba rare 😭🌸 Aana un mela enakku andha trust eppovume irukum 🤍 Nee irukradhu itself enakku oru comfort 🫂✨ Sometimes words illaama kooda sila bonds strong ah irukum la… namma bond apdi dhaan 💖 Laughs 😂 fun moments 🤭 support 🫂 random talks 🌙 ellame enakku romba precious 📸✨ One thing I really want 🥺🤍 eppovume nee enkooda ippo irukura maariye irukanum 🌸 Indha affection 💖 care 🫂 fun vibe 😂 and genuine bond ✨ apdiye irukanum da 💫 Life busy aagalam ⏳ situations maaralam 🌍 but namma bond mattum maarakoodadhu 🤍 And kandippa oru naal veetuku vaa da 😭🏡 Amma unna adikadi kepaanga 🥹💖 \"Avan epdi irukaan?\" nu ketute irupaanga 🤭✨ Already family member maari dhaan pesuvaanga 🌸 Honestly nee vandha romba happy aaguvanga 🤍🫂 Naan eppovume unna en own brother maari dhaan paapen da 🥹💖 Blood relation illa naalum sila bonds heart relation ah maaridum 🌷 Nee enakku apdi dhaan ✨ Happy moments la celebrate panna 🥳 kastamana nerathula support panna 😭🫂 tease panna 😂 motivate panna 💪🏻… naan eppovume unakkaga iruppen 🤝🤍 No matter where life takes us 🌍 or how much time passes ⏳, un place en life la and en heart la eppovume special dhaan 💖✨ Nee eppovume happy ah 😊 peaceful ah 🌸 and successful ah 🌟 irukanum nu heart full ah wish panren 🤲🏻💫 Nee deserve panra ella nalladhum kandippa unakku kidaikanum 🚀✨ Thank you for being such a genuine, trustworthy and caring person in my life 🥹🤍 Romba few people dhaan lifelong special ah irupaanga… and nee kandippa adhul oruthan 💖🫂✨"
+  },
+
+  "saumya": {
+    password: "saumythena",
+    name: "Saumya",
+    message: "Honestly nee eppovume enakkaga ninnuruka da 🥹🫂✨ Life la happy moments ah irundhalum 😊 hardest phases ah irundhalum 😭 somehow nee en pakkathula dhaan irundha 🌸 And adhu enakku romba periya comfort 💖 Namma rendu perum neraya things share pannirukom 🥺🤍 Personal feelings 🌙 struggles 😭 happiness 🥳 confusion ✨ everything… and adhanala dhaan namma bond innum special ah feel aagudhu 🫂💫 Un kitta pesumbodhu oru safe feeling varum 🌷 \"Indha person enna purinjupanga\" nu oru nambikkai irukum 💖Nee enakkaga evlo times support ah ninnuruka nu enakku theriyum 🥹🤍 Sometimes words la solla mudiyadhu… but un presence itself enakku strength ah irundhuruku 🌸✨ Even small things la kooda nee kaatra care romba genuine 💫 And one thing I want you to always remember 🥺🤍 nee enakkaga eppadi irundhiyo, naanum apdiye unakkaga iruppen 🫂✨ At any phase of life 🌍 happy ah irundhalum 😊 mentally low ah irundhalum 😭 confusion la irundhalum 🌸 or just someone venumna pesradhukku… naan eppovume unakkaga iruppen 🤝💖 Namma share pannina memories ellame enakku romba precious 📸✨ Random laughs 😂 emotional talks 🌙 silly moments 🤭 support 🫂 and all those late conversations 😭💖 ellame forever special 🌸 Life la neraya people varuvaanga and poiduvaanga 🍂 Aana sila bonds dhaan permanent ah heart la irukum 🤍✨ Namma bond enakku apdi dhaan 🥹💫 Nee eppovume happy ah 😊 peaceful ah 🌷 loved ah 💖 and successful ah 🌟 irukanum nu heart full ah wish panren 🤲🏻✨ Nee deserve panra ella happiness um kandippa unakku kidaikanum 🚀🌸 No matter where life takes us 🌍 or how much life changes ⏳, one thing mattum kandippa change aagadhu unakkaga naan eppovume iruppen 🤍🫂✨"
+  },
+
+  "cletus": {
+    password: "cleee",
+    name: "Cletus",
+    message: "Machaaa 💖 All the very best for your future da 🌟🚀 Nee eppovume happy ah 😊 peaceful ah 🌸 and successful ah irukanum nu heart full ah wish panren 🤲🏻✨ Life la edhu vandhalum 🥺 happy moments ah irundhalum 🥳 kastamana neram ah irundhalum 😭 edhu naalum sollu da 🫂🤍 Naan koodave iruppen ✨ Support venumna, advice venumna or just pesanum naalum… always 💯💖 Namma share pannina memories ellame romba special 📸🌸 Thank you for all the laughs 😂 fun moments 🤭 and good vibes ✨ Keep smiling 😊 keep growing 🌷 and achieve all the success you deserve 🌟🤍 All the best da macha 💖✨"
+  },
+
+  "dharshana": {
+    password: "dharshuuu",
+    name: "Dharshana",
+    message: "All the very best for your future da 🌟🚀 Nee eppovume happy ah 😊 peaceful ah 🌸 and successful ah irukanum nu heart full ah wish panren 🤲🏻💖 Life la edhu vandhalum 🥺 happy moments ah irundhalum 🥳 kastamana phases ah irundhalum 😭 edhu naalum sollu da 🫂✨ Naan eppovume koodave iruppen 🤍 Support venumna, comfort venumna or just pesanum naalum… always 💯💖 Thank you for all the memories 🌸✨ and good moments 🫂 Nee deserve panra ella happiness um success um kandippa unakku kidaikanum 🌷🌟 Keep smiling always 😊 All the best da 💖"
+  }
+
+};
+
+function login() {
+  const username = document.getElementById('username').value.trim().toLowerCase();
+  const password = document.getElementById('password').value;
+  const err = document.getElementById('err');
+
+  if (users[username] && users[username].password === password) {
+    sessionStorage.setItem('farewell_user', JSON.stringify({
+      name: users[username].name,
+      message: users[username].message
+    }));
+    window.location.href = '\message.html';
+  } else {
+    err.classList.add('show');
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') login();
+});
+
+const colors = ['#e8c47a','#f0dcc8','#c9973a','#f7e8d0','#dbb87a'];
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.style.cssText = `
+    left: ${Math.random() * 100}vw;
+    top: ${Math.random() * -20}px;
+    background: ${colors[Math.floor(Math.random() * colors.length)]};
+    animation-duration: ${6 + Math.random() * 8}s;
+    animation-delay: ${Math.random() * 10}s;
+    width: ${6 + Math.random() * 8}px;
+    height: ${8 + Math.random() * 10}px;
+  `;
+  document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
